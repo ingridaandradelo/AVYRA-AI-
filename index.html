@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090611">
+  <meta name="description" content="AVYRA AI — crie vídeos com inteligência artificial.">
+  <link rel="manifest" href="manifest.json">
+  <title>AVYRA AI</title>
+  <style>
+    :root{--bg:#090611;--panel:#151020;--panel2:#1d142b;--purple:#a855f7;--pink:#d946ef;--text:#f8f4ff;--muted:#b9adc9;--line:#332342}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 80% -10%,#37145c 0,transparent 38%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+    button,input,textarea,select{font:inherit} .wrap{max-width:520px;margin:auto;min-height:100vh;padding:22px 17px 100px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+    .brand{font-weight:900;font-size:27px;letter-spacing:3px;background:linear-gradient(90deg,#fff,#c084fc 65%,#e879f9);-webkit-background-clip:text;color:transparent}
+    .tag{font-size:10px;letter-spacing:2px;color:#c4a5fd;margin-top:1px}
+    .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#251337;border:1px solid #7e22ce;color:#e9d5ff}
+    .welcome{margin:8px 0 5px;font-size:25px;font-weight:800}.sub{color:var(--muted);line-height:1.5;margin:0 0 20px}
+    .hero{border:1px solid #6b21a8;border-radius:22px;padding:19px;background:linear-gradient(135deg,#29113f,#130d20 65%);box-shadow:0 10px 40px #7e22ce20;margin-bottom:23px}
+    .hero small{color:#d8b4fe;letter-spacing:1.5px;font-weight:700}.hero h2{font-size:22px;margin:9px 0}.hero p{color:#d7c9e5;margin:0 0 15px;line-height:1.45}
+    .primary{border:0;border-radius:13px;padding:13px 17px;color:white;font-weight:800;background:linear-gradient(100deg,#7e22ce,#c026d3);width:100%;box-shadow:0 5px 22px #a855f744}
+    .section-title{font-size:16px;font-weight:800;margin:22px 0 12px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+    .tile{background:linear-gradient(145deg,#1b1427,#110d19);border:1px solid var(--line);border-radius:17px;padding:15px;text-align:left;color:var(--text);min-height:124px}
+    .tile .ico{font-size:25px;display:block;margin-bottom:12px}.tile b{display:block;font-size:14px}.tile span:last-child{font-size:12px;color:var(--muted);display:block;margin-top:5px;line-height:1.35}
+    .wide{background:#130e1c;border:1px solid var(--line);border-radius:17px;padding:15px;display:flex;align-items:center;gap:13px;margin-top:11px;color:var(--text);width:100%;text-align:left}
+    .wide .ico{font-size:24px}.wide small{display:block;color:var(--muted);margin-top:3px}
+    nav{position:fixed;bottom:0;left:0;right:0;background:#0d0915ed;backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:center}
+    nav div{max-width:520px;width:100%;display:flex;justify-content:space-around;padding:11px 4px 17px;color:var(--muted);font-size:11px}
+    nav button{background:none;border:0;color:inherit;display:grid;gap:4px;justify-items:center} nav b{font-size:18px}
+    .modal{display:none;position:fixed;inset:0;background:#05030be8;z-index:5;padding:18px;overflow:auto}.modal.open{display:block}
+    .sheet{max-width:490px;margin:25px auto;background:#171020;border:1px solid #55316d;border-radius:20px;padding:19px}
+    .sheet h2{margin:0 0 7px}.sheet p{color:var(--muted);line-height:1.45}
+    label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+    input,textarea,select{width:100%;background:#0e0a16;color:white;border:1px solid #49345c;border-radius:11px;padding:12px}
+    textarea{min-height:95px;resize:vertical}.actions{display:flex;gap:9px;margin-top:17px}.secondary{background:#2a2036;color:white;border:1px solid #59436e;border-radius:12px;padding:12px 15px;flex:1}.actions .primary{flex:1}
+    .notice{font-size:12px;color:#c4b5d6;background:#21162e;padding:11px;border-radius:11px;margin-top:12px}
+    .toast{display:none;position:fixed;bottom:82px;left:16px;right:16px;max-width:480px;margin:auto;background:#2a1740;border:1px solid #9333ea;padding:13px;border-radius:13px;z-index:8}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><div class="brand">AVYRA</div><div class="tag">AI VIDEO STUDIO</div></div>
+    <div class="avatar">✦</div>
+  </header>
+  <div class="welcome">Olá! Vamos criar? ✨</div>
+  <p class="sub">Transforme suas ideias em vídeos com inteligência artificial — sem precisar gravar.</p>
+  <section class="hero">
+    <small>SEU ESTÚDIO CRIATIVO</small>
+    <h2>Seu próximo vídeo começa aqui.</h2>
+    <p>Escolha um avatar, conte sua ideia e prepare um vídeo para suas redes.</p>
+    <button class="primary" onclick="openModal('video')">＋ Criar meu primeiro vídeo</button>
+  </section>
+  <div class="section-title">O que você quer fazer?</div>
+  <div class="grid">
+    <button class="tile" onclick="openModal('video')"><span class="ico">🎬</span><b>Criar vídeo com IA</b><span>Transforme um roteiro em vídeo</span></button>
+    <button class="tile" onclick="openModal('avatar')"><span class="ico">🧑‍🎤</span><b>Criar modelo virtual</b><span>Monte uma apresentadora de IA</span></button>
+    <button class="tile" onclick="openModal('face')"><span class="ico">📸</span><b>Usar meu rosto</b><span>Crie um avatar com sua foto</span></button>
+    <button class="tile" onclick="openModal('product')"><span class="ico">🛍️</span><b>Anunciar produto</b><span>Prepare um vídeo para afiliados</span></button>
+  </div>
+  <div class="section-title">Seu espaço</div>
+  <button class="wide" onclick="toast('A área Meus vídeos será conectada ao sistema de geração na próxima etapa.')"><span class="ico">▶️</span><span><b>Meus vídeos</b><small>Seus projetos e vídeos gerados aparecerão aqui</small></span></button>
+  <button class="wide" onclick="toast('A área de afiliados será ativada quando configurarmos contas e pagamentos.')"><span class="ico">🤝</span><span><b>Área de afiliados</b><small>Indicações, links e comissões</small></span></button>
+  <p class="notice">Protótipo inicial: esta versão demonstra a interface. A geração real de vídeos, contas, pagamentos e comissões será conectada nas próximas etapas.</p>
+</div>
+<nav><div>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})"><b>⌂</b>Início</button>
+  <button onclick="openModal('video')"><b>＋</b>Criar</button>
+  <button onclick="toast('Seus vídeos aparecerão aqui após conectarmos a geração.')"><b>▣</b>Projetos</button>
+  <button onclick="toast('Seu perfil será configurado na próxima etapa.')"><b>◉</b>Perfil</button>
+</div></nav>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="sheet">
+    <h2 id="modalTitle">Criar vídeo com IA</h2>
+    <p id="modalDesc">Conte o que você deseja criar.</p>
+    <div id="modalFields"></div>
+    <div class="actions"><button class="secondary" onclick="closeModal()">Voltar</button><button class="primary" onclick="submitDemo()">Continuar</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const configs={
+ video:{title:'Criar vídeo com IA',desc:'Descreva seu vídeo. Nesta versão, vamos preparar seu pedido.',fields:`<label>Tipo de vídeo</label><select><option>Vídeo para redes sociais</option><option>Apresentação de produto</option><option>Vídeo informativo</option></select><label>Roteiro ou ideia</label><textarea placeholder="Ex.: uma apresentadora mostrando os benefícios deste produto..."></textarea><label>Formato</label><select><option>Vertical (Reels / TikTok)</option><option>Quadrado</option><option>Horizontal</option></select>`},
+ avatar:{title:'Criar modelo virtual',desc:'Escolha as características da sua personagem adulta.',fields:`<label>Estilo da modelo</label><select><option>Influenciadora natural</option><option>Apresentadora profissional</option><option>Estilo sofisticado</option><option>Casual e descontraído</option></select><label>Descreva a aparência</label><textarea placeholder="Ex.: cabelo castanho, roupa casual, cenário iluminado..."></textarea>`},
+ face:{title:'Usar meu rosto',desc:'Na próxima etapa, conectaremos o envio seguro da sua foto e a criação do avatar.',fields:`<label>Foto de referência</label><input type="file" accept="image/*"><div class="notice">Use somente uma imagem sua ou de alguém que autorizou expressamente o uso da própria imagem. A foto ainda não será enviada nesta demonstração.</div>`},
+ product:{title:'Anunciar produto',desc:'Prepare as informações para um vídeo de divulgação.',fields:`<label>Nome do produto</label><input placeholder="Nome do produto"><label>O que ele oferece?</label><textarea placeholder="Descreva benefícios reais, características e oferta..."></textarea><label>Link de afiliado (opcional)</label><input type="url" placeholder="https://...">`}
+};
+function openModal(key){const c=configs[key];document.getElementById('modalTitle').textContent=c.title;document.getElementById('modalDesc').textContent=c.desc;document.getElementById('modalFields').innerHTML=c.fields;document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function submitDemo(){closeModal();toast('Pedido preparado! A conexão com a inteligência artificial será nossa próxima etapa.')}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3600)}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>

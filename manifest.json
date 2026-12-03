@@ -1,0 +1,9 @@
+{
+  "name": "AVYRA AI",
+  "short_name": "AVYRA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090611",
+  "theme_color": "#090611",
+  "description": "Estúdio de criação de vídeos com inteligência artificial."
+}
