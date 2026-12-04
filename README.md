@@ -15,3 +15,4 @@ Protótipo PWA mobile-first da tela inicial.
 5. Selecione `main` e `/ (root)` e salve.
 
 A geração real de vídeo, login, armazenamento seguro de fotos, APIs, cobrança e comissões ainda não estão conectados. Não inserir chaves secretas de APIs no código do navegador.
+Servidor AVYRA em preparação.
