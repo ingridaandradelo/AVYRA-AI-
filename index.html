@@ -91,5 +91,28 @@ function closeModal(){document.getElementById('modal').classList.remove('open')}
 function submitDemo(){closeModal();toast('Pedido preparado! A conexão com a inteligência artificial será nossa próxima etapa.')}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3600)}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
-</script>
-</body></html>
+<script>
+async function verificarServidorAVYRA() {
+  try {
+    const resposta = await fetch(
+      "https://avyra-api.ingridaandradelo.workers.dev/"
+    );
+
+    const dados = await resposta.json();
+
+    const status = document.createElement("div");
+    status.textContent = dados.status === "online"
+      ? "● Servidor AVYRA conectado"
+      : "Servidor indisponível";
+
+    status.style.cssText =
+      "position:fixed;bottom:12px;right:12px;background:#21102f;color:#fff;padding:10px 14px;border-radius:20px;font-size:12px;z-index:99999";
+
+    document.body.appendChild(status);
+  } catch (erro) {
+    console.error("Erro ao conectar com AVYRA:", erro);
+  }
+}
+
+verificarServidorAVYRA();
+</script> </body> </html>
