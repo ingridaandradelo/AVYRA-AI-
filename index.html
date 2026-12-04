@@ -91,7 +91,7 @@ function closeModal(){document.getElementById('modal').classList.remove('open')}
 function submitDemo(){closeModal();toast('Pedido preparado! A conexão com a inteligência artificial será nossa próxima etapa.')}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3600)}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
-<script>
+
 async function verificarServidorAVYRA() {
   try {
     const resposta = await fetch(
