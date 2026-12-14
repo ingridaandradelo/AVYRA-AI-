@@ -115,4 +115,122 @@ async function verificarServidorAVYRA() {
 }
 
 verificarServidorAVYRA();
+
+// ===== AVYRA: AUTENTICACAO SUPABASE =====
+const avyraSupabaseURL = "https://dpuobzdpfjdkiqfkcjhj.supabase.co";
+const avyraSupabaseKey = sb_publishable_URjtWG1aqDp2G0NEmosS9Q_ztmo8F6o;
+
+const avyraScript = document.createElement("script");
+avyraScript.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+
+avyraScript.onload = () => {
+  const avyraClient = window.supabase.createClient(
+    avyraSupabaseURL,
+    avyraSupabaseKey
+  );
+
+  const painel = document.createElement("div");
+  painel.innerHTML = `
+    <style>
+      #avyraAccess {
+        position:fixed;bottom:65px;left:12px;z-index:999999;
+        background:#7628bd;color:white;border:0;
+        border-radius:25px;padding:12px 18px;font-weight:bold;
+      }
+      #avyraBox {
+        display:none;position:fixed;inset:0;z-index:1000000;
+        background:#10091b;padding:25px;align-items:center;
+        justify-content:center;
+      }
+      #avyraCard {
+        background:#241333;color:white;padding:24px;
+        border-radius:18px;width:100%;max-width:360px;
+      }
+      #avyraCard input {
+        display:block;width:100%;box-sizing:border-box;
+        padding:13px;margin:12px 0;border-radius:8px;
+      }
+      #avyraCard button {
+        padding:12px;margin:5px;border:0;border-radius:8px;
+      }
+    </style>
+    <button id="avyraAccess">Minha conta</button>
+    <div id="avyraBox">
+      <div id="avyraCard">
+        <h2>AVYRA AI</h2>
+        <p id="avyraMessage">Entre ou crie sua conta.</p>
+        <input id="avyraEmail" type="email" placeholder="Seu e-mail">
+        <input id="avyraPassword" type="password" placeholder="Sua senha">
+        <button id="avyraRegister">Criar conta</button>
+        <button id="avyraLogin">Entrar</button>
+        <button id="avyraRecover">Esqueci minha senha</button>
+        <button id="avyraLogout">Sair</button>
+        <button id="avyraClose">Fechar</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(painel);
+
+  const el = id => document.getElementById(id);
+  const box = el("avyraBox");
+  const msg = el("avyraMessage");
+
+  el("avyraAccess").onclick = () => box.style.display = "flex";
+  el("avyraClose").onclick = () => box.style.display = "none";
+
+  const dados = () => ({
+    email: el("avyraEmail").value.trim(),
+    password: el("avyraPassword").value
+  });
+
+  el("avyraRegister").onclick = async () => {
+    const {email, password} = dados();
+    if (!email || password.length < 6) {
+      msg.textContent = "Informe seu e-mail e uma senha com pelo menos 6 caracteres.";
+      return;
+    }
+    const {error} = await avyraClient.auth.signUp({email, password});
+    msg.textContent = error ? error.message :
+      "Cadastro recebido! Confira seu e-mail para confirmar a conta.";
+  };
+
+  el("avyraLogin").onclick = async () => {
+    const {email, password} = dados();
+    const {data, error} = await avyraClient.auth.signInWithPassword({email, password});
+    msg.textContent = error ? error.message :
+      "Bem-vindo ao AVYRA! Conta conectada: " + data.user.email;
+  };
+
+  el("avyraRecover").onclick = async () => {
+    const email = el("avyraEmail").value.trim();
+    if (!email) {
+      msg.textContent = "Digite seu e-mail primeiro.";
+      return;
+    }
+    const {error} = await avyraClient.auth.resetPasswordForEmail(email);
+    msg.textContent = error ? error.message :
+      "Se o endereço estiver cadastrado, você receberá um e-mail para redefinir a senha.";
+  };
+
+  el("avyraLogout").onclick = async () => {
+    const {error} = await avyraClient.auth.signOut();
+    msg.textContent = error ? error.message : "Você saiu da sua conta.";
+  };
+
+  avyraClient.auth.onAuthStateChange((event, session) => {
+    if (session) {
+      el("avyraAccess").textContent = "Minha conta: " + session.user.email;
+    } else {
+      el("avyraAccess").textContent = "Minha conta";
+    }
+  });
+};
+
+avyraScript.onerror = () => {
+  console.error("Não foi possível carregar a autenticação do AVYRA.");
+};
+
+document.head.appendChild(avyraScript);
+// ===== FIM DA AUTENTICACAO =====
+
 </script> </body> </html>
