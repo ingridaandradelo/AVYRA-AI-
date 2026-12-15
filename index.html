@@ -162,6 +162,7 @@ avyraScript.onload = () => {
         <input id="avyraEmail" type="email" placeholder="Seu e-mail">
         <input id="avyraPassword" type="password" placeholder="Sua senha">
         <button id="avyraRegister">Criar conta</button>
+<button id="avyraResend">Reenviar confirmação</button>
         <button id="avyraLogin">Entrar</button>
         <button id="avyraRecover">Esqueci minha senha</button>
         <button id="avyraLogout">Sair</button>
@@ -194,27 +195,61 @@ avyraScript.onload = () => {
       "Cadastro recebido! Confira seu e-mail para confirmar a conta.";
   };
 
-  el("avyraLogin").onclick = async () => {
-    const {email, password} = dados();
-    const {data, error} = await avyraClient.auth.signInWithPassword({email, password});
-    msg.textContent = error ? error.message :
-      "Bem-vindo ao AVYRA! Conta conectada: " + data.user.email;
-  };
-
-  el("avyraRecover").onclick = async () => {
+    el("avyraResend").onclick = async () => {
     const email = el("avyraEmail").value.trim();
+
     if (!email) {
       msg.textContent = "Digite seu e-mail primeiro.";
       return;
     }
+
+    const { error } = await avyraClient.auth.resend({
+      type: "signup",
+      email: email,
+      options: {
+        emailRedirectTo: "https://ingridaandradelo.github.io/AVYRA-AI-"
+      }
+    });
+
+    msg.textContent = error
+      ? error.message
+      : "Solicitação enviada! Confira seu e-mail.";
+  };
+
+  el("avyraLogin").onclick = async () => {
+    const {email, password} = dados();
+
+    const {data, error} = await avyraClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    msg.textContent = error
+      ? error.message
+      : "Bem-vindo ao AVYRA! Conta conectada: " + data.user.email;
+  };
+
+  el("avyraRecover").onclick = async () => {
+    const email = el("avyraEmail").value.trim();
+
+    if (!email) {
+      msg.textContent = "Digite seu e-mail primeiro.";
+      return;
+    }
+
     const {error} = await avyraClient.auth.resetPasswordForEmail(email);
-    msg.textContent = error ? error.message :
-      "Se o endereço estiver cadastrado, você receberá um e-mail para redefinir a senha.";
+
+    msg.textContent = error
+      ? error.message
+      : "Se o endereço estiver cadastrado, você receberá um e-mail para redefinir a senha.";
   };
 
   el("avyraLogout").onclick = async () => {
     const {error} = await avyraClient.auth.signOut();
-    msg.textContent = error ? error.message : "Você saiu da sua conta.";
+
+    msg.textContent = error
+      ? error.message
+      : "Você saiu da sua conta.";
   };
 
   avyraClient.auth.onAuthStateChange((event, session) => {
@@ -232,5 +267,6 @@ avyraScript.onerror = () => {
 
 document.head.appendChild(avyraScript);
 // ===== FIM DA AUTENTICACAO =====
+ 
 
 </script> </body> </html>
