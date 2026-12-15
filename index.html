@@ -88,7 +88,17 @@ const configs={
 };
 function openModal(key){const c=configs[key];document.getElementById('modalTitle').textContent=c.title;document.getElementById('modalDesc').textContent=c.desc;document.getElementById('modalFields').innerHTML=c.fields;document.getElementById('modal').classList.add('open')}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
-function submitDemo(){closeModal();toast('Pedido preparado! A conexão com a inteligência artificial será nossa próxima etapa.')}
+async function submitDemo(){
+  const client = window.avyraClient;
+
+  if (!client) {
+    toast("Conexão com o sistema ainda não está pronta. Tente novamente.");
+    return;
+  }
+
+  closeModal();
+  toast("Conexão AVYRA disponível! Próxima etapa: conectar a geração de vídeos.");
+}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3600)}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 
